@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script>
+(function() {
+    // Disable right-click
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable copy
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        if (e.clipboardData) {
+            e.clipboardData.setData('text/plain', 'Copying is disabled');
+        }
+    });
+
+    // Disable cut
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable drag
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Block Ctrl+C, Ctrl+X, Ctrl+U, Ctrl+S, Ctrl+P
+        if (e.ctrlKey && ['c', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        // Block F12 and Ctrl+Shift+I / J / C
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+})();
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT Kerala · Physics Qn Banks</title>
+    <!-- ===== OPEN GRAPH (WhatsApp, Facebook, LinkedIn, Telegram, Discord) ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎉 SCERT Kerala · Physics Qn Banks" />
+  <meta property="og:description" content="SCERT Kerala · Physics Qn Banks" />
+  <meta property="og:image" content="https://moorthypramu.github.io/physics-qnbanks-9-10/m1.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SCERT Physics Qn Banks" />
+  <meta property="og:url" content="https://moorthypramu.github.io/physics-qnbanks-9-10/" />
+  <meta property="og:site_name" content="SCERT Physics Qn Banks" />
+
+  <!-- ===== TWITTER / X CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎉 SCERT Kerala · Physics Qn Banks" />
+  <meta name="twitter:description" content="SCERT Kerala · Physics Qn Banks" />
+  <meta name="twitter:image" content="https://moorthypramu.github.io/physics-qnbanks-9-10/m1.png" />
+
+  <!-- ===== THEME COLOR & FAVICON ===== -->
+  <meta name="theme-color" content="#0b0e1a" />
+  <link rel="icon" type="image/jpeg" href="m1.png" />
+  <!-- Google Font & Font Awesome for clean, modern styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f7 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      color: #1a2639;
+    }
+
+    /* main card container */
+    .index-container {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      padding: 2.5rem 2.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    /* header section */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e3c72 0%, #2b5876 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #4a5f7a;
+      background: rgba(255, 255, 255, 0.6);
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 14px rgba(0, 20, 40, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* grid for cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    /* card design */
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.8rem 1.5rem 1.8rem 1.8rem;
+      box-shadow: 
+        0 15px 30px -10px rgba(0, 30, 60, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+      transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(200, 215, 230, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 
+        0 28px 40px -12px rgba(18, 52, 102, 0.25),
+        0 0 0 2px rgba(255, 255, 255, 1) inset;
+      border-color: rgba(100, 150, 220, 0.3);
+    }
+
+    /* accent bar on the left */
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #2b5876, #4e8bcb);
+      border-radius: 32px 0 0 32px;
+      opacity: 0.8;
+    }
+
+    /* standard tag */
+    .std-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #e9f0fa, #d9e6f5);
+      color: #1e3c72;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+
+    /* language icon row */
+    .lang-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #f1f6fc;
+      padding: 0.75rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1f3a5f;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid #dae5f0;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.02);
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 120px;
+    }
+
+    .lang-btn i {
+      font-size: 1.1rem;
+      color: #2b5876;
+      transition: transform 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: #2b5876;
+      color: white;
+      border-color: #2b5876;
+      box-shadow: 0 10px 18px -8px rgba(43, 88, 118, 0.4);
+      transform: scale(1.02);
+    }
+
+    .lang-btn:hover i {
+      color: white;
+      transform: translateX(3px);
+    }
+
+    /* special malayalam font */
+    .malayalam-link {
+      font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+      font-weight: 600;
+    }
+
+    /* footer note */
+    .footer-note {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5e7188;
+      border-top: 1px dashed rgba(100, 130, 170, 0.3);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* icon colors */
+    .icon-eng {
+      color: #1e4b7a;
+    }
+    .icon-mal {
+      color: #b45309;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .index-container {
+        padding: 1.8rem 1.5rem;
+        border-radius: 32px;
+      }
+      .header h1 {
+        font-size: 2rem;
+      }
+      .subhead {
+        font-size: 0.95rem;
+        padding: 0.5rem 1.2rem;
+      }
+      .lang-row {
+        flex-direction: column;
+      }
+      .lang-btn {
+        width: 100%;
+      }
+      .card {
+        padding: 1.5rem 1.2rem 1.5rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .header h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="index-container">
+    <!-- header -->
+    <div class="header">
+      <h1>SCERT Kerala · Physics Qn Banks</h1>
+      <div class="subhead">
+        <i class="fas fa-book-open" style="margin-right: 8px;"></i> Standard  9 · 10 — English & Malayalam
+      </div>
+    </div>
+
+    <!-- card grid: 6 files = 3 standards × 2 languages -->
+    <div class="card-grid">
+
+
+
+      <!-- Standard 9 -->
+      <div class="card">
+        <div class="std-badge"><i class="fas fa-graduation-cap" style="margin-right: 6px;"></i>Standard 9</div>
+        <div class="lang-row">
+          <a href="9.phy_eng.html" class="lang-btn" target="_blank" rel="noopener">
+            <i class="fas fa-language icon-eng"></i> English
+          </a>
+          <a href="9.phy_mal.html" class="lang-btn malayalam-link" target="_blank" rel="noopener">
+            <i class="fas fa-language icon-mal"></i> മലയാളം
+          </a>
+        </div>
+        <div style="font-size: 0.75rem; color: #8a9bb0; margin-top: 1rem; display: flex; align-items: center; gap: 4px;">
+          <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i> click to open
+        </div>
+      </div>
+
+      <!-- Standard 10 -->
+      <div class="card">
+        <div class="std-badge"><i class="fas fa-graduation-cap" style="margin-right: 6px;"></i>Standard 10</div>
+        <div class="lang-row">
+          <a href="10.phy_eng.html" class="lang-btn" target="_blank" rel="noopener">
+            <i class="fas fa-language icon-eng"></i> English
+          </a>
+          <a href="10.phy_mal.html" class="lang-btn malayalam-link" target="_blank" rel="noopener">
+            <i class="fas fa-language icon-mal"></i> മലയാളം
+          </a>
+        </div>
+        <div style="font-size: 0.75rem; color: #8a9bb0; margin-top: 1rem; display: flex; align-items: center; gap: 4px;">
+          <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i> click to open
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <span><i class="fas fa-file-alt" style="color: #2b5876;"></i> 4 question banks · SCERT Kerala</span>
+      <span><i class="fas fa-check-circle" style="color: #2b5876;"></i> open in new tab</span>
+      <span><i class="fas fa-mobile-alt" style="color: #2b5876;"></i> fully responsive</span>
+    </div>
+  </div>
+
+  <!-- optional tiny script: ensure all links open correctly (already set to target="_blank") -->
+</body>
+</html>
